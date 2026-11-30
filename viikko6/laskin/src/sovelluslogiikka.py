@@ -1,6 +1,7 @@
 class Sovelluslogiikka:
     def __init__(self, arvo=0):
         self._arvo = arvo
+        self.edellinen = 0
 
     def miinus(self, operandi):
         self._arvo = self._arvo - operandi
