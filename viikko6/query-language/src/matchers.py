@@ -85,5 +85,8 @@ class QueryBuilder:
                 return False
         return True
 
+    def one_of(self, *queries,):
+        return QueryBuilder(self._queries + [Or(*queries)])
+
     def build(self):
         return QueryBuilder(self._queries)
