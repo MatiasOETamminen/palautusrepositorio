@@ -65,3 +65,25 @@ class Or:
                 return True
 
         return False
+
+class QueryBuilder:
+    def __init__(self, queries=[]):
+        self._queries = queries
+
+    def plays_in(self, team):
+        return QueryBuilder(self._queries + [PlaysIn(team)])
+
+    def has_at_least(self, value, attribute):
+        return QueryBuilder(self._queries + [HasAtLeast(value, attribute)])
+
+    def has_fewer_than(self, value, attribute):
+        return QueryBuilder(self._queries + [HasFewerThan(value, attribute)])
+
+    def test(self, a):
+        for query in self._queries:
+            if not query.test(a):
+                return False
+        return True
+
+    def build(self):
+        return QueryBuilder(self._queries)
